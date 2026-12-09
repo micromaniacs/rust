@@ -9,9 +9,9 @@
 
 ## Development
 
-- Tool versions: rust is pinned via `ARG RUST_VERSION` in the `Dockerfile` —
-  bump it there (this also moves the version tags); everything else
-  (Debian, node, prettier) tracks the latest available versions.
+- Tool versions: CI discovers the newest stable rust, rustup, node, prettier
+  and protoc releases; the `ARG` defaults in the `Dockerfile` only apply to
+  local builds.
 - Format changed Markdown and YAML files with Prettier:
 
   ```sh
@@ -22,9 +22,9 @@
 
   ```sh
   docker build -t ghcr.io/micromaniacs/rust:local .
-  docker run --rm ghcr.io/micromaniacs/rust:local sh -c 'rustc --version && cargo --version && rustfmt --version && cargo clippy --version && protoc --version && node --version && npm --version && npx --version && prettier --version && git --version'
+  docker run --rm ghcr.io/micromaniacs/rust:local sh -c 'rustc --version && cargo --version && rustfmt --version && cargo clippy --version && protoc --version && node --version && npm --version && npx --version && prettier --version && git --version && make --version && pkg-config --version'
   ```
 
 - CI rebuilds and pushes the image to GHCR daily at 03:00 UTC (also manually
-  triggerable); no releases, tags follow the pinned rust version:
-  `latest`, `1`, `1.98`, `1.98.1`.
+  triggerable); no releases, tags are `latest` plus the rust version:
+  `1`, `1.98`, `1.98.1`.
