@@ -57,11 +57,7 @@ RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
  && npm install -g prettier@${PRETTIER_VERSION} \
  && rm -rf /root/.npm
 
-LABEL org.opencontainers.image.title="rust" \
-      org.opencontainers.image.source="https://github.com/micromaniacs/rust" \
-      org.opencontainers.image.description="Docker image for building Rust applications in Forgejo/Gitea Actions with rustfmt, clippy, protoc, Node.js and Prettier" \
-      org.opencontainers.image.licenses="MIT" \
-      io.micromaniacs.rust="${RUST_VERSION}" \
+LABEL io.micromaniacs.rust="${RUST_VERSION}" \
       io.micromaniacs.rustup="${RUSTUP_VERSION}" \
       io.micromaniacs.node="${NODE_VERSION}" \
       io.micromaniacs.prettier="${PRETTIER_VERSION}" \
